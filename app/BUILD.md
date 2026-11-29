@@ -15,7 +15,7 @@ powershell -NoProfile -File scripts/build.ps1
 Параметры сценария:
 
 - `-DebugBuild` — собрать debug-бинарник вместо release;
-- `-Bundle` — дополнительно собрать NSIS-установщик Windows (`target/release/bundle/nsis/iReSign_0.1.0_x64-setup.exe`, языки `English`, `Russian`, `Ukrainian`); PE-подпись издателя и MSIX/Store-пакет не включены.
+- `-Bundle` — дополнительно собрать NSIS-установщик Windows (`target/release/bundle/nsis/iReSign_0.1.0_x64-setup.exe`, языки `English`, `Russian`, `Ukrainian`); PE-подпись издателя и MSIX/Store-пакет собираются отдельно через `scripts/build-msix.ps1` (см. [../STORE.md](../STORE.md)).
 
 Интерфейс, трей и диагностический CLI поддерживают 3 языка: `ru` (Русский), `uk` (Українська), `en` (English). По умолчанию выбирается язык Windows (включая `ru-UA` → `ru`, `uk-UA` → `uk`, прочие → `en`), выбор в шапке сохраняется в `language.json`. Для CLI/запуска можно задать `--lang ru|uk|en` или переменную `IRESIGN_LANG`.
 
@@ -45,9 +45,7 @@ app/src-tauri/target/release/iresign.exe --check-anisette-login builtin
 - `--check-anisette` — загрузка/инициализация `CoreADI` и провижининг (`builtin` или URL своего сервиса);
 - `--check-anisette-login` — проба первого шага входа для заведомо несуществующего `iresign-check@example.invalid` (проверяет, принимает ли Apple машину без `-80045`).
 
-Автозапуск включается переключателем в интерфейсе и пишет значение `iReSign`
-в `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` с флагом `--autostart`
-(сворачивается в системный трей).
+Автозапуск включается переключателем в интерфейсе: в обычной сборке (NSIS / переносимый `.exe`) добавляет значение `iReSign` в `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` с флагом `--autostart`, а в пакете Microsoft Store (MSIX) управляет манифестным `StartupTask` (`iReSignAutostart`). В обоих случаях запуск при входе в систему сворачивается в системный трей.
 
 Для проверок кода в среде MSVC:
 

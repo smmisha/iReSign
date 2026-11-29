@@ -76,7 +76,7 @@
           <h2 data-i18n="p4Title">4. Локальные файлы приложения</h2>
           <ul data-i18n-list="p4List">
             <li>В %LOCALAPPDATA%\dev.iresign.desktop\ (или в папке data\ рядом с переносимым .exe) хранятся только список автопродления (renewal.json), одобренные копии .ipa, язык интерфейса (language.json), журнал статусов установки и кэш CoreADI.</li>
-            <li>Опция «Запускать iReSign в фоне при входе в Windows» управляет только записью iReSign в ветке текущего пользователя HKCU\Software\Microsoft\Windows\CurrentVersion\Run и удаляет её при выключении.</li>
+            <li>Опция «Запускать iReSign в фоне при входе в Windows» управляет только записью iReSign в HKCU\Software\Microsoft\Windows\CurrentVersion\Run (в обычной сборке) или задачей StartupTask (в версии из Microsoft Store) и отключается при снятии флага.</li>
           </ul>
         </section>
 

@@ -150,7 +150,7 @@
       p4Title: "4. Локальные файлы приложения",
       p4List: [
         "В %LOCALAPPDATA%\\dev.iresign.desktop\\ (или в папке data\\ рядом с переносимым .exe) хранятся только список автопродления (renewal.json), одобренные копии .ipa, язык интерфейса (language.json), журнал статусов установки и кэш CoreADI.",
-        "Опция «Запускать iReSign в фоне при входе в Windows» управляет только записью iReSign в ветке текущего пользователя HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run и удаляет её при выключении.",
+        "Опция «Запускать iReSign в фоне при входе в Windows» управляет только записью iReSign в HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run (в обычной сборке) или задачей StartupTask (в версии из Microsoft Store) и отключается при снятии флага.",
       ],
       p5Title: "5. Удаление данных и контакты",
       p5Body: "Для полного удаления локальных данных выйдите из сессии (или удалите записи dev.iresign.desktop.v1 в Диспетчере учётных данных Windows) и удалите папку %LOCALAPPDATA%\\dev.iresign.desktop\\. Вопросы и отчёты об ошибках принимаются через GitHub Issues: https://github.com/smmisha/iReSign/issues.",
@@ -281,7 +281,7 @@
       p4Title: "4. Локальні файли додатка",
       p4List: [
         "У %LOCALAPPDATA%\\dev.iresign.desktop\\ (або в папці data\\ поруч із портативним .exe) зберігаються лише список автопродовження (renewal.json), схвалені копії .ipa, мова інтерфейсу (language.json), журнал статусів встановлення та кеш CoreADI.",
-        "Опція «Запускати iReSign у фоні під час входу у Windows» керує лише записом iReSign у гілці поточного користувача HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run і видаляє його після вимкнення.",
+        "Опція «Запускати iReSign у фоні під час входу у Windows» керує лише записом iReSign у HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run (у звичайній збірці) або завданням StartupTask (у версії з Microsoft Store) і вимикається після зняття прапорця.",
       ],
       p5Title: "5. Видалення даних і контакти",
       p5Body: "Для повного видалення локальних даних вийдіть із сесії (або видаліть записи dev.iresign.desktop.v1 у Диспетчері облікових даних Windows) і видаліть папку %LOCALAPPDATA%\\dev.iresign.desktop\\. Запитання та звіти про помилки приймаються через GitHub Issues: https://github.com/smmisha/iReSign/issues.",
@@ -412,7 +412,7 @@
       p4Title: "4. Local Application Files",
       p4List: [
         "%LOCALAPPDATA%\\dev.iresign.desktop\\ (or a data\\ directory beside portable iReSign.exe) stores only tracked renewal metadata (renewal.json), approved .ipa snapshots, UI language (language.json), install effect state, and CoreADI caches.",
-        "The optional Windows startup toggle manages only a single HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\iReSign value and removes it when unchecked.",
+        "The optional Windows startup toggle manages only HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\iReSign (standalone builds) or the packaged StartupTask (Microsoft Store MSIX builds) and disables it when unchecked.",
       ],
       p5Title: "5. Deleting Data & Contact",
       p5Body: "To erase all local state, sign out or clear dev.iresign.desktop.v1 entries in Windows Credential Manager and delete %LOCALAPPDATA%\\dev.iresign.desktop\\. Questions or security reports are tracked via GitHub Issues: https://github.com/smmisha/iReSign/issues.",

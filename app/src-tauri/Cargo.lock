@@ -3036,6 +3036,7 @@ dependencies = [
  "tauri-plugin-single-instance",
  "tokio",
  "url",
+ "windows",
  "winreg",
  "zeroize",
  "zip 4.6.1",

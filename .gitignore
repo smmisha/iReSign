@@ -9,4 +9,10 @@ preview/
 iReSign/
 .impeccable/mocks/
 .impeccable/review/
+dist-msix/
+*.msix
+*.msixbundle
+*.appx
+*.cer
+*.pfx
 *.log
