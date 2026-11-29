@@ -13,23 +13,24 @@
 
 ## 2. Идентификаторы Partner Center (обязательно перед подачей)
 
-Откройте в **Partner Center → Windows & Xbox → Product management → Product identity** и вставьте ваши реальные значения при сборке `.msix`:
+Значения из **Partner Center → Управление продуктами → Просмотр удостоверения продукта**:
 
-- **Package/Identity/Name** (пример placeholder по умолчанию: `socialmediamisha.iReSign`)
-- **Package/Identity/Publisher** (`CN=...`, пример: `CN=D800CEBB-A019-4986-94AF-D4063AC04D7A`)
-- **Package/Properties/PublisherDisplayName** (пример: `socialmediamisha`)
+- **Package/Identity/Name:** `socialmediamisha.iReSign`
+- **Package/Identity/Publisher:** `CN=D800CEBB-A019-4986-94AF-D4063AC04D7A`
+- **Package/Properties/PublisherDisplayName:** `socialmediamisha`
+- **Package Family Name (PFN):** `socialmediamisha.iReSign_x8zzqdmse75jt`
+- **Store Product ID:** `9NNP62G8MCJC`
+
+Эти значения уже заданы по умолчанию в `scripts/build-msix.ps1`.
 
 ## 3. Сборка MSIX-пакета
 
 Требуются установленные Visual Studio C++ Build Tools (MSVC), Node.js/npm, Rust и Windows 10/11 SDK (`makeappx.exe`, `makepri.exe`, `signtool.exe`).
 
 ```powershell
-# Полная Release-сборка (frontend + Rust) и упаковка unsigned MSIX для загрузки в Partner Center
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-msix.ps1 `
-  -Rebuild `
-  -PackageName "ВАШ_PACKAGE_NAME_ИЗ_PARTNER_CENTER" `
-  -Publisher "CN=ВАШ_PUBLISHER_GUID" `
-  -PublisherDisplayName "ВАШ_PUBLISHER_DISPLAY_NAME"
+# Перейти в корень репозитория и пересобрать Release + MSIX с параметрами по умолчанию
+Set-Location M:\Projectorium\iReSign
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-msix.ps1 -Rebuild
 ```
 
 Результат по умолчанию сохраняется в `dist-msix\iReSign_<Major.Minor.Build.0>_x64.msix` (`4`-компонентная версия обязательна для MSIX).
