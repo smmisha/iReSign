@@ -1,0 +1,45 @@
+[package]
+name = "iresign"
+version = "0.1.0"
+description = "Windows IPA signer and automatic renewal tool"
+edition = "2024"
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+idevice = { version = "=0.1.68", features = ["usbmuxd", "springboardservices", "amfi", "misagent", "syslog_relay"] }
+isideload = { version = "=0.5.2", default-features = false, features = ["install", "keyring-storage", "tokio-mt"] }
+keyring = { version = "3.6.3", features = ["windows-native"] }
+futures = "0.3.31"
+tokio = { version = "1.49.0", features = ["sync", "time", "macros", "rt", "net", "io-util"] }
+async-trait = "0.1"
+base64 = "0.22"
+http = "1"
+rand = "0.8"
+reqwest = { version = "0.13", default-features = false }
+rustls = "0.23.36"
+rootcause = "0.12.1"
+plist = "1.8.0"
+zip = { version = "=4.6.1", default-features = false, features = ["deflate"] }
+flate2 = "1"
+icicle-vm = { git = "https://github.com/icicle-emu/icicle-emu", rev = "638508b72f480f9be6fe2e267ef09de8f1541f9a" }
+pcode = { git = "https://github.com/icicle-emu/icicle-emu", rev = "638508b72f480f9be6fe2e267ef09de8f1541f9a" }
+sha2 = "0.10"
+url = "2"
+zeroize = "1"
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.56"
+
+[profile.release]
+strip = true

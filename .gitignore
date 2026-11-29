@@ -1,0 +1,12 @@
+.tools/
+.DS_Store
+app/node_modules/
+app/dist/
+app/src-tauri/target/
+app/src-tauri/gen/
+app/src-tauri/.cargo/
+preview/
+iReSign/
+.impeccable/mocks/
+.impeccable/review/
+*.log

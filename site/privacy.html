@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Политика конфиденциальности — iReSign</title>
+  <meta name="description" content="Как iReSign обрабатывает файлы IPA, учётную запись Apple, локальные кэши и системное хранилище Windows Credential Manager.">
+  <meta name="theme-color" content="#0d1118">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body data-page="privacy">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="iReSign">
+        <span class="brand-mark" aria-hidden="true">iR</span>
+        <span>iReSign</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./index.html#download" data-i18n="navDownload">Скачать</a>
+        <a href="./index.html#how" data-i18n="navHow">Как запустить</a>
+        <a href="./privacy.html" aria-current="page" data-i18n="navPrivacy">Приватность</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="gh-pill" href="https://github.com/smmisha/iReSign" target="_blank" rel="noopener noreferrer">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/>
+          </svg>
+          <span class="gh-pill-label">GitHub</span>
+        </a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang-btn="ru" aria-pressed="true">RU</button>
+          <button type="button" class="lang-btn" data-lang-btn="uk" aria-pressed="false">УКР</button>
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-shell">
+    <div class="container">
+      <div class="doc-wrap">
+        <a class="doc-back" href="./index.html" data-i18n="backHome">← На главную iReSign</a>
+        <h1 data-i18n="privacyTitle">Политика конфиденциальности iReSign</h1>
+        <p class="doc-meta" data-i18n="privacyMeta">Актуально на 29 ноября 2026 г. · Версия 0.1.0 · Идентификатор dev.iresign.desktop</p>
+
+        <section class="doc-block">
+          <h2 data-i18n="p1Title">1. Отсутствие серверов издателя и телеметрии</h2>
+          <p data-i18n="p1Body">iReSign — локальное приложение для Windows без аналитики, рекламных идентификаторов, автообновлений и бэкенда разработчика. Программа не загружает ваши IPA-файлы, списки приложений или данные устройств на сторонние серверы.</p>
+        </section>
+
+        <section class="doc-block">
+          <h2 data-i18n="p2Title">2. Учётные данные Apple и хранилище Windows</h2>
+          <ul data-i18n-list="p2List">
+            <li>Пароль Apple Account и одноразовый код 2FA используются только в оперативной памяти для авторизации у Apple; поле пароля очищается при отправке, пароль никогда не записывается на диск.</li>
+            <li>Только если вы сами отметили «Запомнить сессию в Windows», техническая сессия (SPD, adsid, email и режим Anisette) сохраняется в Windows Credential Manager в пространстве dev.iresign.desktop.v1. Открытых резервных файлов нет.</li>
+            <li>WebView работает в приватном режиме (incognito: true), сохранение паролей в формах отключено. Вы в любой момент можете завершить сессию или нажать «Забыть сохранённую сессию».</li>
+          </ul>
+        </section>
+
+        <section class="doc-block">
+          <h2 data-i18n="p3Title">3. Как работает встроенный Anisette и куда идут запросы</h2>
+          <ul data-i18n-list="p3List">
+            <li>При первом включении встроенного режима (macadi.rs) программа загружает с официального CDN Apple (secure-appldnld.apple.com) только 3,47 МБ из образа iTunes12.8.3.dmg с библиотекой CoreADI 4.19 (x86_64), сверяет два SHA-256 и кэширует библиотеку локально.</li>
+            <li>При входе, провижининге и получении сертификатов запросы отправляются напрямую на серверы Apple (gsa.apple.com).</li>
+            <li>Если вы сами ввели адрес своего внешнего v3 Anisette-сервиса, удалённые адреса допускаются только по HTTPS; пароль Apple Account на Anisette-сервер не передаётся.</li>
+          </ul>
+        </section>
+
+        <section class="doc-block">
+          <h2 data-i18n="p4Title">4. Локальные файлы приложения</h2>
+          <ul data-i18n-list="p4List">
+            <li>В %LOCALAPPDATA%\dev.iresign.desktop\ (или в папке data\ рядом с переносимым .exe) хранятся только список автопродления (renewal.json), одобренные копии .ipa, язык интерфейса (language.json), журнал статусов установки и кэш CoreADI.</li>
+            <li>Опция «Запускать iReSign в фоне при входе в Windows» управляет только записью iReSign в ветке текущего пользователя HKCU\Software\Microsoft\Windows\CurrentVersion\Run и удаляет её при выключении.</li>
+          </ul>
+        </section>
+
+        <section class="doc-block">
+          <h2 data-i18n="p5Title">5. Удаление данных и контакты</h2>
+          <p data-i18n="p5Body">Для полного удаления локальных данных выйдите из сессии (или удалите записи dev.iresign.desktop.v1 в Диспетчере учётных данных Windows) и удалите папку %LOCALAPPDATA%\dev.iresign.desktop\. Вопросы и отчёты об ошибках принимаются через GitHub Issues: https://github.com/smmisha/iReSign/issues.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footerCopy">iReSign · Открытый проект под лицензией MIT (на основе iloader / isideload).</span>
+      <div class="footer-links">
+        <a href="./index.html" data-i18n="footerHome">Главная</a>
+        <a href="https://github.com/smmisha/iReSign" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/smmisha/iReSign/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
