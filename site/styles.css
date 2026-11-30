@@ -520,6 +520,53 @@ a:focus-visible {
 }
 .trust-box li + li { margin-top: 6px; }
 
+/* Troubleshooting Grid */
+.trouble-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.trouble-card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 18px 20px;
+}
+.trouble-code {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.trouble-card h3 { margin: 0 0 6px; font-size: 14.5px; }
+.trouble-card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+.store-meta-bar {
+  margin-top: 14px;
+  padding: 13px 16px;
+  border: 1px solid var(--ok-border);
+  border-radius: 12px;
+  background: var(--ok-bg);
+  color: var(--ok-text);
+  font-size: 13px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.store-meta-bar a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+.store-meta-bar a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
 /* FAQ Accordion */
 .faq-list {
   display: grid;
@@ -607,6 +654,7 @@ a:focus-visible {
   font-size: 14px;
   color: #c2cde0;
   line-height: 1.65;
+  overflow-wrap: anywhere;
 }
 .doc-block p { margin: 0; }
 .doc-block ul { margin: 8px 0 0; padding-left: 18px; }
@@ -644,7 +692,8 @@ a:focus-visible {
 @media (max-width: 860px) {
   .hero-grid,
   .download-splits,
-  .trust-split { grid-template-columns: 1fr; }
+  .trust-split,
+  .trouble-grid { grid-template-columns: 1fr; }
   .download-variant + .download-variant {
     border-left: 0;
     padding-left: 0;

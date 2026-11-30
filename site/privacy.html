@@ -6,6 +6,10 @@
   <title>Политика конфиденциальности — iReSign</title>
   <meta name="description" content="Как iReSign обрабатывает файлы IPA, учётную запись Apple, локальные кэши и системное хранилище Windows Credential Manager.">
   <meta name="theme-color" content="#0d1118">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Политика конфиденциальности — iReSign">
+  <meta property="og:description" content="How iReSign handles local .ipa files, Apple Account credentials, CoreADI caches, and Windows Credential Manager.">
+  <meta property="og:url" content="https://smmisha.github.io/iReSign/privacy.html">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
@@ -76,7 +80,7 @@
         <section class="doc-block">
           <h2 data-i18n="p4Title">4. Локальные файлы приложения</h2>
           <ul data-i18n-list="p4List">
-            <li>В %LOCALAPPDATA%\dev.iresign.desktop\ (или в папке data\ рядом с переносимым .exe) хранятся только список автопродления (renewal.json), одобренные копии .ipa, язык интерфейса (language.json), журнал статусов установки и кэш CoreADI.</li>
+            <li>В %LOCALAPPDATA%\dev.iresign.desktop\ (в пакете Microsoft Store — в виртуализированной папке %LOCALAPPDATA%\Packages\socialmediamisha.iReSign_x8zzqdmse75jt\LocalCache\Local\dev.iresign.desktop\, либо в папке data\ рядом с переносимым .exe) хранятся только список автопродления (renewal.json), одобренные копии .ipa, язык интерфейса (language.json), журнал статусов установки и кэш CoreADI.</li>
             <li>Опция «Запускать iReSign в фоне при входе в Windows» управляет только записью iReSign в HKCU\Software\Microsoft\Windows\CurrentVersion\Run (в обычной сборке) или задачей StartupTask (в версии из Microsoft Store) и отключается при снятии флага.</li>
           </ul>
         </section>

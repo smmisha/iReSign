@@ -31,8 +31,8 @@ Local macOS `CoreADI 4.19` x86_64 emulation inside an embedded `icicle-vm` sandb
 ## Capabilities and Constraints
 
 - Built-in local `CoreADI` downloads only a verified 3.47 MB payload range from `secure-appldnld.apple.com` on first run and connects exclusively to `gsa.apple.com`.
-- Supports NSIS installer (`iReSign_0.1.0_x64-setup.exe`, languages: English, Russian, Ukrainian) and portable binary (`iReSign.exe`).
-- Open undecided/future facts: Microsoft Store listing URL is not yet published ("Coming soon"); no paid PE Authenticode certificate is currently attached.
+- Supports NSIS installer (`iReSign_0.1.0_x64-setup.exe`, languages: English, Russian, Ukrainian), portable binary (`iReSign.exe`), and Microsoft Store MSIX (`socialmediamisha.iReSign`, Store ID `9NNP62G8MCJC`, v0.1.0.0).
+- Open undecided/future facts: no paid PE Authenticode certificate is currently attached to direct GitHub `.exe` builds (while the Microsoft Store package is Store-signed).
 
 ## Brand Commitments
 
@@ -41,8 +41,8 @@ Local macOS `CoreADI 4.19` x86_64 emulation inside an embedded `icicle-vm` sandb
 
 ## Evidence on Hand
 
-- Live Windows desktop implementation in `app/` (`dev.iresign.desktop`, v0.1.0), NSIS installer and portable binary verified on Windows 11 + iPhone (iOS 27.3), `app/PRIVACY.md`, `FIRST-RUN.md`, and `ANISETTE.md`.
-- No paid user testimonials, external press reviews, telemetry metrics, or Microsoft Store URL exist; never fabricate them.
+- Live Windows desktop implementation in `app/` (`dev.iresign.desktop`, v0.1.0), Microsoft Store listing (`https://apps.microsoft.com/detail/9nnp62g8mcjc`), NSIS installer and portable binary verified on Windows 11 + iPhone, `app/PRIVACY.md`, `FIRST-RUN.md`, and `ANISETTE.md`.
+- No paid user testimonials, external press reviews, or telemetry metrics exist; never fabricate them.
 
 ## Product Principles
 

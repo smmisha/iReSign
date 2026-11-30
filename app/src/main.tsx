@@ -925,17 +925,20 @@ function App() {
     )}
 
     {pendingInstalls.map(item => {
-      const deviceConnected = devices.some(d => d.udid === item.targetDevice);
+      const matchedDevice = devices.find(d => d.udid === item.targetDevice) ?? null;
+      const deviceLabel = matchedDevice
+        ? `${matchedDevice.name} (${matchedDevice.connectionType})`
+        : item.targetDevice;
       return (
         <section key={item.effectId} aria-labelledby={`pending-install-title-${item.effectId}`}>
           <h2 id={`pending-install-title-${item.effectId}`}>{t.pending.title}</h2>
           <p>{pendingPhaseLabel(item.phase)}{t.pending.blockedSuffix}</p>
           <div className="ipa">
             <strong>{item.bundleId}</strong>
-            <code>iPhone: {item.targetDevice}</code>
+            <code title={item.targetDevice}>iPhone: {deviceLabel}</code>
             <small>{t.pending.operation}: {item.effectId}</small>
             <small title={item.artifactSha256}>SHA-256: {item.artifactSha256.slice(0, 20)}…</small>
-            {!deviceConnected && <small>{t.pending.deviceDisconnectedHint}</small>}
+            {!matchedDevice && <small>{t.pending.deviceDisconnectedHint}</small>}
           </div>
           <p className="hint">{t.pending.hint}</p>
           <button className="secondary" disabled={disabled} onClick={() => void resolveInstall(item)}>{t.pending.resolveButton}</button>
@@ -1051,6 +1054,10 @@ function App() {
             const expires = formatTimestamp(app.profileExpiresAt, lang);
             const delta = expiryBadgeInfo(app.profileExpiresAt, renewal.renewBeforeHours, t);
             const renewed = formatTimestamp(app.lastRenewedAt, lang);
+            const matchedDevice = devices.find(d => d.udid === app.deviceUdid) ?? null;
+            const deviceLabel = matchedDevice
+              ? `${matchedDevice.name} (${matchedDevice.connectionType})`
+              : `${app.deviceUdid.slice(0, 8)}…`;
             return (
               <article className="tracked" key={app.id}>
                 <div className="tracked-head">
@@ -1061,7 +1068,7 @@ function App() {
                   </label>
                 </div>
                 <div className="tracked-meta">
-                  <span>iPhone: {app.deviceUdid.slice(0, 8)}…</span>
+                  <span title={app.deviceUdid}>iPhone: {deviceLabel}</span>
                   <span>
                     {t.renewalSection.profileUntil}: {expires ?? t.renewalSection.expiryUnknown}
                     {delta && <span className={`expiry-badge ${delta.tone}`}>{delta.label}</span>}

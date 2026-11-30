@@ -29,6 +29,7 @@
       <nav class="nav-links" aria-label="Primary">
         <a href="#download" data-i18n="navDownload">Скачать</a>
         <a href="#how" data-i18n="navHow">Как запустить</a>
+        <a href="#troubleshooting" data-i18n="navTrouble">Ошибки</a>
         <a href="#faq" data-i18n="navFaq">Вопросы</a>
         <a href="./privacy.html" data-i18n="navPrivacy">Приватность</a>
       </nav>
@@ -173,7 +174,7 @@
                   <a class="btn btn-secondary" href="https://github.com/smmisha/iReSign/releases/download/v0.1.0/iReSign.exe" data-i18n="portableBtn">Скачать iReSign.exe</a>
                 </div>
                 <div class="hash-row tabular">
-                  <span class="mono">SHA-256: 5e6e4c46…d10f236</span>
+                  <span class="mono">SHA-256: 5e6e4c46…9d10f236</span>
                   <button type="button" class="copy-btn" data-copy-hash="5e6e4c46d0681c3a3a774c7b90d8072511762c8d1b3cdddb4d280d3b9d10f236">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <rect x="9" y="9" width="11" height="11" rx="2"/>
@@ -186,6 +187,11 @@
             </div>
           </div>
         </article>
+
+        <div class="store-meta-bar">
+          <span data-i18n="storeMetaText">Microsoft Store (v0.1.0.0 · socialmediamisha.iReSign): пакет подписан Store и устанавливается без предупреждения SmartScreen.</span>
+          <a href="ms-windows-store://pdp/?productid=9nnp62g8mcjc" data-i18n="storeOpenApp">Открыть в приложении Microsoft Store →</a>
+        </div>
 
         <div class="smartscreen-note">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -252,6 +258,33 @@
               <li>Если установка прервалась на неизвестном этапе, повтор блокируется до ручной проверки на экране iPhone.</li>
             </ul>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="troubleshooting">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="trTitle">Диагностика и частые коды ошибок</h2>
+          <p data-i18n="trLead">Что делать, если Windows не видит iPhone, Apple вернула ошибку при подписи или сбился локальный кэш Anisette.</p>
+        </div>
+
+        <div class="trouble-grid">
+          <article class="trouble-card">
+            <span class="trouble-code mono">usbmuxd / Wi-Fi Sync</span>
+            <h3 data-i18n="tr1Title">Телефон не виден или отваливается по Wi-Fi</h3>
+            <p data-i18n="tr1Body">Установите Apple Devices (из Store) или iTunes и проверьте службу Apple Mobile Device. Для продления без кабеля один раз подключите iPhone по USB, включите Wi-Fi-синхронизацию в Apple Devices / iTunes и оставьте ПК и iPhone в одной сети.</p>
+          </article>
+          <article class="trouble-card">
+            <span class="trouble-code mono">7460 / 9401 / 36607</span>
+            <h3 data-i18n="tr2Title">Ограничения бесплатного Apple ID</h3>
+            <p data-i18n="tr2Body">Коды 9401/9412 — достигнут лимит в 3 установленных sideload-приложения на iPhone (удалите одно). Код 7460 — слишком много активных сертификатов. Коды 36607/3018 — нужен повторный вход, а -22406 — временно сработал лимит запросов Apple.</p>
+          </article>
+          <article class="trouble-card">
+            <span class="trouble-code mono">CoreADI / 203</span>
+            <h3 data-i18n="tr3Title">Сброс Anisette и ошибка установки 203</h3>
+            <p data-i18n="tr3Body">Если вход прерывается ошибкой провижининга, откройте «Дополнительные настройки Anisette» и нажмите сброс кэша CoreADI (или укажите внешний HTTPS v3 сервер). При коде 203 проверьте свободное место, режим разработчика и удаление конфликтующей версии .ipa.</p>
+          </article>
         </div>
       </div>
     </section>
