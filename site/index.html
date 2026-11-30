@@ -118,99 +118,75 @@
     <section class="section" id="download">
       <div class="container">
         <div class="section-head">
-          <h2 data-i18n="dlTitle">Скачать iReSign v0.1.0</h2>
-          <p data-i18n="dlLead">Три способа установки на Windows 10/11 (x64): официальный пакет в Microsoft Store, классический установщик NSIS или переносимый .exe без установки.</p>
+          <h2 data-i18n="dlTitle">Прямые сборки v0.1.0 (GitHub)</h2>
+          <p data-i18n="dlLead">Если удобнее ставить вручную или носить на флешке вместо Microsoft Store — выберите стандартный установщик или один переносимый .exe для Windows 10/11 (x64).</p>
         </div>
 
-        <article class="release-panel primary store-panel">
-          <div class="store-copy">
-            <div class="store-heading-row">
-              <h3 data-i18n="storeTitle">Microsoft Store</h3>
-              <span class="tag-pill" data-i18n="recommendedPill">Рекомендуется</span>
+        <article class="download-card">
+          <div class="download-card-head">
+            <div>
+              <h3 data-i18n="dlCardTitle">Файлы релиза v0.1.0</h3>
+              <p data-i18n="dlCardSub">Одинаковый открытый код из репозитория smmisha/iReSign · EN / RU / UK</p>
             </div>
-            <p class="store-sub tabular" data-i18n="storeSub">Store ID: 9NNP62G8MCJC · MSIX · EN / RU / UK</p>
-            <p class="store-desc" data-i18n="storeDesc">Официальный подписанный пакет: устанавливается без предупреждения SmartScreen, автоматически обновляется через Store и поддерживает системный автозапуск Windows.</p>
+            <a class="inline-link" href="https://github.com/smmisha/iReSign/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer" data-i18n="allReleasesLink">Страница релиза на GitHub →</a>
           </div>
 
-          <div class="store-actions">
-            <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9nnp62g8mcjc" target="_blank" rel="noopener noreferrer">
-              <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                <rect x="1" y="1" width="6.2" height="6.2" rx="1"/>
-                <rect x="8.8" y="1" width="6.2" height="6.2" rx="1"/>
-                <rect x="1" y="8.8" width="6.2" height="6.2" rx="1"/>
-                <rect x="8.8" y="8.8" width="6.2" height="6.2" rx="1"/>
-              </svg>
-              <span data-i18n="storeBtn">Открыть в Microsoft Store</span>
-            </a>
+          <div class="download-splits">
+            <div class="download-variant">
+              <div>
+                <h4 class="variant-title" data-i18n="setupTitle">Установщик Windows (NSIS)</h4>
+                <p class="variant-sub tabular" data-i18n="setupSub">iReSign_0.1.0_x64-setup.exe · 7.45 MiB · EN / RU / UK</p>
+                <ul class="release-points" data-i18n-list="setupList">
+                  <li>Стандартная установка в профиль пользователя без прав администратора.</li>
+                  <li>Встроенный локальный CoreADI, автозапуск в системном трее и ярлык в меню «Пуск».</li>
+                </ul>
+              </div>
+
+              <div>
+                <div class="release-actions">
+                  <a class="btn btn-secondary" href="https://github.com/smmisha/iReSign/releases/download/v0.1.0/iReSign_0.1.0_x64-setup.exe" data-i18n="setupBtn">Скачать Setup .exe</a>
+                </div>
+                <div class="hash-row tabular">
+                  <span class="mono">SHA-256: 98b22802…455d54b7</span>
+                  <button type="button" class="copy-btn" data-copy-hash="98b228025d3b7e436bcfef5449efbcc0a9f6d7004fd1dee3ea9bd0f7455d54b7">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="11" height="11" rx="2"/>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                    </svg>
+                    <span data-copy-label data-i18n="copyHash">Копировать SHA-256</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="download-variant">
+              <div>
+                <h4 class="variant-title" data-i18n="portableTitle">Переносимый EXE</h4>
+                <p class="variant-sub tabular" data-i18n="portableSub">iReSign.exe · 32.19 MiB · один файл</p>
+                <ul class="release-points" data-i18n-list="portableList">
+                  <li>Запускается из любой папки без инсталлятора и записи в систему.</li>
+                  <li>Создайте рядом папку data, чтобы хранить кэш CoreADI и базу продления портативно; поддерживает CLI (--diagnostics, --renew-now).</li>
+                </ul>
+              </div>
+
+              <div>
+                <div class="release-actions">
+                  <a class="btn btn-secondary" href="https://github.com/smmisha/iReSign/releases/download/v0.1.0/iReSign.exe" data-i18n="portableBtn">Скачать iReSign.exe</a>
+                </div>
+                <div class="hash-row tabular">
+                  <span class="mono">SHA-256: 5e6e4c46…d10f236</span>
+                  <button type="button" class="copy-btn" data-copy-hash="5e6e4c46d0681c3a3a774c7b90d8072511762c8d1b3cdddb4d280d3b9d10f236">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="11" height="11" rx="2"/>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                    </svg>
+                    <span data-copy-label data-i18n="copyHash">Копировать SHA-256</span>
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
         </article>
-
-        <div class="download-layout">
-          <article class="release-panel">
-            <div>
-              <div class="release-top">
-                <div>
-                  <h3 data-i18n="setupTitle">Установщик Windows (NSIS)</h3>
-                  <p class="tabular" data-i18n="setupSub">iReSign_0.1.0_x64-setup.exe · 7.45 MiB · EN / RU / UK</p>
-                </div>
-              </div>
-              <ul class="release-points" data-i18n-list="setupList">
-                <li>Стандартная установка в профиль пользователя без прав администратора.</li>
-                <li>Встроенный локальный CoreADI, автозапуск в системном трее и ярлык меню «Пуск».</li>
-                <li>Собран из открытого кода smmisha/iReSign с поддержкой языков EN, RU и UK.</li>
-              </ul>
-            </div>
-
-            <div>
-              <div class="release-actions">
-                <a class="btn btn-secondary" href="https://github.com/smmisha/iReSign/releases/download/v0.1.0/iReSign_0.1.0_x64-setup.exe" data-i18n="setupBtn">Скачать Setup .exe</a>
-              </div>
-              <div class="hash-row tabular">
-                <span class="mono">SHA-256: 98b22802…455d54b7</span>
-                <button type="button" class="copy-btn" data-copy-hash="98b228025d3b7e436bcfef5449efbcc0a9f6d7004fd1dee3ea9bd0f7455d54b7">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="9" y="9" width="11" height="11" rx="2"/>
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                  </svg>
-                  <span data-copy-label data-i18n="copyHash">Копировать SHA-256</span>
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <article class="release-panel">
-            <div>
-              <div class="release-top">
-                <div>
-                  <h3 data-i18n="portableTitle">Переносимый EXE</h3>
-                  <p class="tabular" data-i18n="portableSub">iReSign.exe · 32.19 MiB · один файл</p>
-                </div>
-              </div>
-              <ul class="release-points" data-i18n-list="portableList">
-                <li>Запускается из любой папки без инсталлятора и записи в систему.</li>
-                <li>Создайте рядом папку data, чтобы хранить кэш CoreADI и базу продления портативно.</li>
-                <li>Поддерживает диагностические CLI-флаги (--diagnostics, --renew-now).</li>
-              </ul>
-            </div>
-
-            <div>
-              <div class="release-actions">
-                <a class="btn btn-secondary" href="https://github.com/smmisha/iReSign/releases/download/v0.1.0/iReSign.exe" data-i18n="portableBtn">Скачать iReSign.exe</a>
-                <a class="btn btn-secondary" href="https://github.com/smmisha/iReSign/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer" data-i18n="allReleasesBtn">Релиз на GitHub</a>
-              </div>
-              <div class="hash-row tabular">
-                <span class="mono">SHA-256: 5e6e4c46…d10f236</span>
-                <button type="button" class="copy-btn" data-copy-hash="5e6e4c46d0681c3a3a774c7b90d8072511762c8d1b3cdddb4d280d3b9d10f236">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="9" y="9" width="11" height="11" rx="2"/>
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                  </svg>
-                  <span data-copy-label data-i18n="copyHash">Копировать SHA-256</span>
-                </button>
-              </div>
-            </div>
-          </article>
-        </div>
 
         <div class="smartscreen-note">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -220,7 +196,7 @@
           </svg>
           <div>
             <strong data-i18n="smartTitle">Про SmartScreen для сборок с GitHub</strong>
-            <span data-i18n="smartBody">Прямые .exe-файлы с GitHub не имеют коммерческой подписи издателя, поэтому Windows может показать «Неизвестный издатель» — сверяйте SHA-256 выше. Пакет в Microsoft Store уже подписан Store и ставится без этого окна.</span>
+            <span data-i18n="smartBody">Прямые .exe-файлы с GitHub не имеют коммерческой подписи издателя, поэтому Windows может показать «Неизвестный издатель» — сверяйте SHA-256 выше. Пакет из Microsoft Store (кнопка вверху страницы) уже подписан Store и ставится без этого окна.</span>
           </div>
         </div>
       </div>

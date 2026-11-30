@@ -26,8 +26,9 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 body { margin: 0; line-height: 1.55; background: var(--bg); color: var(--text); }
+[id] { scroll-margin-top: 84px; }
 ::selection { background: #c6e3a83d; color: #f6faf2; }
 
 ::-webkit-scrollbar { width: 8px; height: 8px; }
@@ -170,6 +171,7 @@ a { color: inherit; }
 .lang-btn:focus-visible,
 .btn:focus-visible,
 .copy-btn:focus-visible,
+.inline-link:focus-visible,
 .stage-tab:focus-visible,
 summary:focus-visible,
 a:focus-visible {
@@ -379,69 +381,55 @@ a:focus-visible {
   line-height: 1.6;
 }
 
-/* Downloads Layout (Microsoft Store featured card + GitHub artifacts) */
-.download-layout {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-  align-items: stretch;
-}
-.release-panel {
+/* Downloads Layout (single unified GitHub direct-download card) */
+.download-card {
   border: 1px solid var(--border-strong);
   border-radius: 15px;
   background: var(--surface);
   padding: 22px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
 }
-.release-panel.primary { border-color: var(--ok-border); }
-.store-panel {
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 18px;
-}
-.store-copy { flex: 1; min-width: 0; }
-.store-heading-row {
+.download-card-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-}
-.store-heading-row h3 { margin: 0; font-size: 19px; }
-.store-sub { margin: 5px 0 0; font-size: 13px; color: var(--muted); }
-.store-desc {
-  margin: 11px 0 0;
-  font-size: 13px;
-  line-height: 1.65;
-  color: #c2cde0;
-  max-width: 68ch;
-}
-.store-actions { flex-shrink: 0; }
-
-.release-top {
-  display: flex;
-  align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
 }
-.release-top h3 { margin: 0 0 4px; font-size: 18px; }
-.release-top p { margin: 0; font-size: 13px; color: var(--muted); }
-.tag-pill {
-  font-size: 11px;
+.download-card-head h3 { margin: 0; font-size: 18px; }
+.download-card-head p { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
+.inline-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: 13px;
   font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--ok-border);
-  background: var(--ok-bg);
-  color: var(--ok-text);
+  color: var(--accent);
+  text-decoration: none;
   white-space: nowrap;
 }
+.inline-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.download-splits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  padding-top: 18px;
+}
+.download-variant {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+.download-variant + .download-variant {
+  border-left: 1px solid var(--border);
+  padding-left: 22px;
+}
+.variant-title { margin: 0 0 4px; font-size: 16px; }
+.variant-sub { margin: 0; font-size: 13px; color: var(--muted); }
 .release-points {
-  margin: 14px 0 0;
+  margin: 12px 0 0;
   padding-left: 18px;
   font-size: 13px;
   color: #c2cde0;
@@ -671,13 +659,15 @@ a:focus-visible {
 .footer-links a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 860px) {
-  .store-panel {
-    flex-direction: column;
-    align-items: flex-start;
-  }
   .hero-grid,
-  .download-layout,
+  .download-splits,
   .trust-split { grid-template-columns: 1fr; }
+  .download-variant + .download-variant {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
+  }
 }
 
 @media (max-width: 660px) {
@@ -686,8 +676,6 @@ a:focus-visible {
   .gh-pill-label { display: none; }
   .hero { padding: 34px 0 32px; }
   .hero-actions .btn,
-  .store-actions,
-  .store-actions .btn,
   .release-actions .btn { width: 100%; }
   .flow-list { grid-template-columns: 1fr; }
   .specimen-tabs { grid-template-columns: 1fr; }
