@@ -208,12 +208,6 @@ a:focus-visible {
   color: var(--text);
 }
 .btn-secondary:hover { background: #263144; border-color: #4f6282; }
-.btn-muted {
-  background: var(--surface-2);
-  border-color: var(--border);
-  color: var(--muted);
-  cursor: default;
-}
 
 .hero-facts {
   display: flex;
@@ -237,7 +231,6 @@ a:focus-visible {
   background: var(--accent);
   flex-shrink: 0;
 }
-.dot.amber { background: #d9bf78; }
 
 /* Interactive Pipeline Specimen */
 .specimen {
@@ -352,10 +345,10 @@ a:focus-visible {
   line-height: 1.6;
 }
 
-/* Downloads Layout (asymmetric primary + companion artifacts) */
+/* Downloads Layout (Microsoft Store featured card + GitHub artifacts) */
 .download-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
   align-items: stretch;
 }
@@ -370,6 +363,22 @@ a:focus-visible {
   gap: 16px;
 }
 .release-panel.primary { border-color: var(--ok-border); }
+.store-panel {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 18px;
+}
+.store-copy { flex: 1; min-width: 0; }
+.store-desc {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #c2cde0;
+  max-width: 72ch;
+}
+.store-actions { flex-shrink: 0; }
 .release-top {
   display: flex;
   align-items: flex-start;
@@ -601,6 +610,10 @@ a:focus-visible {
 .footer-links a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 860px) {
+  .store-panel {
+    flex-direction: column;
+    align-items: flex-start;
+  }
   .hero-grid,
   .download-layout,
   .trust-split { grid-template-columns: 1fr; }

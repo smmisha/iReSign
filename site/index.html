@@ -56,21 +56,22 @@
             Независимая утилита с открытым исходным кодом: эмулирует macOS CoreADI локально на вашем ПК без установки iCloud и сторонних Anisette-серверов, а затем сама продлевает бесплатный 7-дневный сертификат.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="https://github.com/smmisha/iReSign/releases/download/v0.1.0/iReSign_0.1.0_x64-setup.exe">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 3v12" />
-                <path d="m7 10 5 5 5-5" />
-                <path d="M5 20h14" />
+            <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9nnp62g8mcjc" target="_blank" rel="noopener noreferrer">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <rect x="1" y="1" width="6.2" height="6.2" rx="1"/>
+                <rect x="8.8" y="1" width="6.2" height="6.2" rx="1"/>
+                <rect x="1" y="8.8" width="6.2" height="6.2" rx="1"/>
+                <rect x="8.8" y="8.8" width="6.2" height="6.2" rx="1"/>
               </svg>
-              <span data-i18n="heroCtaSetup">Скачать установщик (v0.1.0)</span>
+              <span data-i18n="heroCtaStore">Установить из Microsoft Store</span>
             </a>
-            <a class="btn btn-secondary" href="#download" data-i18n="heroCtaAll">Портативная версия и SHA-256</a>
+            <a class="btn btn-secondary" href="#download" data-i18n="heroCtaAll">Setup .exe, портативный и SHA-256</a>
           </div>
           <ul class="hero-facts">
             <li><i class="dot" aria-hidden="true"></i><span data-i18n="factWin">Windows 10 / 11 x64</span></li>
             <li><i class="dot" aria-hidden="true"></i><span data-i18n="factLang">RU · УКР · EN</span></li>
             <li><i class="dot" aria-hidden="true"></i><span data-i18n="factMit">MIT Open Source</span></li>
-            <li><i class="dot amber" aria-hidden="true"></i><span data-i18n="factStore">Microsoft Store — скоро</span></li>
+            <li><i class="dot" aria-hidden="true"></i><span data-i18n="factStore">Доступно в Microsoft Store</span></li>
           </ul>
         </div>
 
@@ -116,18 +117,42 @@
       <div class="container">
         <div class="section-head">
           <h2 data-i18n="dlTitle">Скачать iReSign v0.1.0</h2>
-          <p data-i18n="dlLead">Два варианта сборки под Windows 10/11 (x64): обычный установщик со всеми языками или один переносимый .exe без установки.</p>
+          <p data-i18n="dlLead">Три способа установки под Windows 10/11 (x64): официальный пакет в Microsoft Store, классический установщик NSIS или переносимый .exe с GitHub.</p>
         </div>
 
+        <article class="release-panel primary store-panel">
+          <div class="store-copy">
+            <div class="release-top">
+              <div>
+                <h3 data-i18n="storeTitle">Microsoft Store</h3>
+                <p class="tabular" data-i18n="storeSub">Store ID: 9NNP62G8MCJC · MSIX · EN / RU / UK</p>
+              </div>
+              <span class="tag-pill" data-i18n="recommendedPill">Рекомендуется</span>
+            </div>
+            <p class="store-desc" data-i18n="storeDesc">Подписанный Microsoft Store пакет без предупреждений SmartScreen, автоматические обновления, изолированные данные приложения и встроенный системный автозапуск StartupTask.</p>
+          </div>
+
+          <div class="store-actions">
+            <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9nnp62g8mcjc" target="_blank" rel="noopener noreferrer">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <rect x="1" y="1" width="6.2" height="6.2" rx="1"/>
+                <rect x="8.8" y="1" width="6.2" height="6.2" rx="1"/>
+                <rect x="1" y="8.8" width="6.2" height="6.2" rx="1"/>
+                <rect x="8.8" y="8.8" width="6.2" height="6.2" rx="1"/>
+              </svg>
+              <span data-i18n="storeBtn">Открыть в Microsoft Store</span>
+            </a>
+          </div>
+        </article>
+
         <div class="download-layout">
-          <article class="release-panel primary">
+          <article class="release-panel">
             <div>
               <div class="release-top">
                 <div>
                   <h3 data-i18n="setupTitle">Установщик Windows (NSIS)</h3>
                   <p class="tabular" data-i18n="setupSub">iReSign_0.1.0_x64-setup.exe · 7.45 MiB · EN / RU / UK</p>
                 </div>
-                <span class="tag-pill" data-i18n="recommendedPill">Рекомендуется</span>
               </div>
               <ul class="release-points" data-i18n-list="setupList">
                 <li>Устанавливает программу в стандартный профиль Windows с поддержкой EN, RU и UK языков мастера.</li>
@@ -138,8 +163,8 @@
 
             <div>
               <div class="release-actions">
-                <a class="btn btn-primary" href="https://github.com/smmisha/iReSign/releases/download/v0.1.0/iReSign_0.1.0_x64-setup.exe" data-i18n="setupBtn">Скачать Setup .exe</a>
-                <span class="btn btn-muted" aria-disabled="true" data-i18n="storeBtn">Microsoft Store — скоро</span>
+                <a class="btn btn-secondary" href="https://github.com/smmisha/iReSign/releases/download/v0.1.0/iReSign_0.1.0_x64-setup.exe" data-i18n="setupBtn">Скачать Setup .exe</a>
+                <a class="btn btn-secondary" href="https://github.com/smmisha/iReSign/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer" data-i18n="allReleasesBtn">Релиз на GitHub</a>
               </div>
               <div class="hash-row tabular">
                 <span class="mono">SHA-256: 98b22802…455d54b7</span>
@@ -195,8 +220,8 @@
             <path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.1l-8-14a2 2 0 0 0-3.4 0Z"/>
           </svg>
           <div>
-            <strong data-i18n="smartTitle">Предупреждение Windows SmartScreen</strong>
-            <span data-i18n="smartBody">Пока релиз v0.1.0 не подписан коммерческим EV/OV-сертификатом издателя Windows, защитник SmartScreen может показать экран «Неизвестный издатель». Перед запуском всегда сверяйте SHA-256 файла с контрольной суммой выше.</span>
+            <strong data-i18n="smartTitle">Предупреждение Windows SmartScreen для сборок с GitHub</strong>
+            <span data-i18n="smartBody">Для прямых .exe-сборок с GitHub без коммерческого сертификата защитник SmartScreen может показать «Неизвестный издатель» — сверяйте SHA-256 выше. Версия в Microsoft Store подписана сертификатом Store и ставится без этого окна.</span>
           </div>
         </div>
       </div>
@@ -290,6 +315,7 @@
     <div class="container footer-inner">
       <span data-i18n="footerCopy">iReSign · Открытый проект под лицензией MIT (на основе iloader / isideload).</span>
       <div class="footer-links">
+        <a href="https://apps.microsoft.com/detail/9nnp62g8mcjc" target="_blank" rel="noopener noreferrer">Microsoft Store</a>
         <a href="./privacy.html" data-i18n="navPrivacy">Приватность</a>
         <a href="https://github.com/smmisha/iReSign" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://github.com/smmisha/iReSign/releases" target="_blank" rel="noopener noreferrer" data-i18n="footerReleases">Релизы</a>

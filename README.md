@@ -2,10 +2,11 @@
 
 Самостоятельная утилита для Windows (x64), позволяющая подписывать и устанавливать `.ipa`-приложения на iPhone через личный Apple Account и автоматически продлевать их до истечения 7-дневного бесплатного сертификата.
 
+- **Microsoft Store:** https://apps.microsoft.com/detail/9nnp62g8mcjc (`9NNP62G8MCJC`)
 - **Идентификатор приложения:** `dev.iresign.desktop`
 - **Пространство Windows Credential Manager:** `dev.iresign.desktop.v1`
 - **Сайт и политика конфиденциальности:** https://smmisha.github.io/iReSign/ · [Политика конфиденциальности](https://smmisha.github.io/iReSign/privacy.html)
-- **Релизы:** https://github.com/smmisha/iReSign/releases
+- **Релизы на GitHub:** https://github.com/smmisha/iReSign/releases
 - **Лицензия кода приложения:** MIT (основано на потоках `iloader` / `isideload`)
 
 ## Возможности
