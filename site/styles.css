@@ -171,7 +171,6 @@ a { color: inherit; }
 .lang-btn:focus-visible,
 .btn:focus-visible,
 .copy-btn:focus-visible,
-.inline-link:focus-visible,
 .stage-tab:focus-visible,
 summary:focus-visible,
 a:focus-visible {
@@ -389,27 +388,11 @@ a:focus-visible {
   padding: 22px;
 }
 .download-card-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 16px;
   padding-bottom: 16px;
   border-bottom: 1px solid var(--border);
 }
 .download-card-head h3 { margin: 0; font-size: 18px; }
 .download-card-head p { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
-.inline-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--accent);
-  text-decoration: none;
-  white-space: nowrap;
-}
-.inline-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .download-splits {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -70,7 +70,6 @@
       dlLead: "Если удобнее ставить вручную или носить на флешке вместо Microsoft Store — выберите стандартный установщик или один переносимый .exe для Windows 10/11 (x64).",
       dlCardTitle: "Файлы релиза v0.1.0",
       dlCardSub: "Одинаковый открытый код из репозитория smmisha/iReSign · EN / RU / UK",
-      allReleasesLink: "Страница релиза на GitHub →",
       setupTitle: "Установщик Windows (NSIS)",
       setupSub: "iReSign_0.1.0_x64-setup.exe · 7.45 MiB · EN / RU / UK",
       setupList: [
@@ -200,7 +199,6 @@
       dlLead: "Якщо зручніше ставити вручну або носити на флешці замість Microsoft Store — виберіть стандартний інсталятор чи один портативний .exe для Windows 10/11 (x64).",
       dlCardTitle: "Файли релізу v0.1.0",
       dlCardSub: "Той самий відкритий код із репозиторію smmisha/iReSign · EN / RU / UK",
-      allReleasesLink: "Сторінка релізу на GitHub →",
       setupTitle: "Інсталятор Windows (NSIS)",
       setupSub: "iReSign_0.1.0_x64-setup.exe · 7.45 MiB · EN / RU / UK",
       setupList: [
@@ -330,7 +328,6 @@
       dlLead: "If you prefer manual installation or a portable folder instead of Microsoft Store, pick either the NSIS installer or standalone executable for Windows 10/11 (x64).",
       dlCardTitle: "Release artifacts (v0.1.0)",
       dlCardSub: "Same open-source build from smmisha/iReSign · EN / RU / UK",
-      allReleasesLink: "GitHub Release page →",
       setupTitle: "Windows Installer (NSIS)",
       setupSub: "iReSign_0.1.0_x64-setup.exe · 7.45 MiB · EN / RU / UK",
       setupList: [
